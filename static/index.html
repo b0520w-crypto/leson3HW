@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Chat</title>
+    <style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #e0e7ff, #f5f3ff);
+        min-height: 100vh;
+        margin: 0;
+        padding: 30px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        background: white;
+        width: 100%;
+        max-width: 650px;
+        padding: 35px;
+        border-radius: 24px;
+        box-shadow: 0 15px 50px rgba(79, 70, 229, 0.12);
+    }
+
+    h1 {
+        text-align: center;
+        color: #312e81;
+        font-size: 36px;
+        margin-bottom: 8px;
+    }
+
+    .subtitle {
+        text-align: center;
+        color: #64748b;
+        margin-bottom: 25px;
+    }
+
+    .model {
+        background: #eef2ff;
+        color: #4338ca;
+        padding: 12px;
+        border-radius: 10px;
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    textarea {
+        width: 100%;
+        min-height: 120px;
+        padding: 15px;
+        border: 1px solid #c7d2fe;
+        border-radius: 12px;
+        font-family: inherit;
+        font-size: 16px;
+        resize: vertical;
+        outline: none;
+    }
+
+    textarea:focus {
+        border-color: #6366f1;
+        box-shadow: 0 0 0 3px #e0e7ff;
+    }
+
+    button {
+        width: 100%;
+        padding: 15px;
+        margin-top: 15px;
+        background: #6366f1;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        background: #4f46e5;
+    }
+
+    button:disabled {
+        opacity: 0.6;
+        cursor: wait;
+    }
+
+    h2 {
+        color: #312e81;
+        font-size: 20px;
+        margin-top: 30px;
+    }
+
+    #response {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 20px;
+        min-height: 100px;
+        line-height: 1.8;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    footer {
+        text-align: center;
+        color: #94a3b8;
+        font-size: 12px;
+        margin-top: 25px;
+    }
+</style>
+</head>
+<body>
+
+   <div class="container">
+
+    <h1>🤖 AI Chat</h1>
+
+    <p class="subtitle">העוזר החכם שלך</p>
+
+    <div class="model">GPT-5.4 Mini</div>
+
+    <p>מה תרצי לשאול?</p>
+
+    <textarea id="message"
+        placeholder="כתבי כאן את ההודעה שלך..."></textarea>
+
+    <button id="send">שליחת הודעה</button>
+
+    <h2>✨ תשובת המודל</h2>
+
+    <div id="response" dir="auto">התשובה תופיע כאן...</div>
+
+    <footer>Powered by OpenAI · FastAPI</footer>
+
+</div>
+    <script>
+
+    async function loadModels() {
+        const response = await fetch("/models");
+        const models = await response.json();
+
+        console.log(models);
+    }
+
+    loadModels();
+
+</script>
+<script>
+    const button = document.getElementById("send");
+
+    button.addEventListener("click", async () => {
+        const message = document.getElementById("message").value;
+
+        const response = await fetch("/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                model: "gpt-5.4-mini",
+                message: message
+            })
+        });
+
+        const result = await response.json();
+
+        document.getElementById("response").textContent = result;
+    });
+</script>
+</body>
+</html>
